@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage{fontawesome}
+\usepackage{fancyhdr}
+\setmainfont{Arial}
+
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+\setlength{\headheight}{45pt}
+\setlength{\headsep}{20pt}
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancypagestyle{plain}{
+\fancyhf{}
+\fancyhead[C]{\includegraphics[width=16cm]{fiblogo.png}}
+\renewcommand{\headrulewidth}{0pt}
+}
+
+% Title information
+\title{\textbf{Intermediary Report: }}
+\author{
+    \textbf{Ezgi Sena Karabacak} \\
+    \textit{Master in Innovation and Research in Informatics} \\
+    Facultat d'Informàtica de Barcelona (FIB) \\
+    Universitat Politècnica de Catalunya (UPC)
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\section{Abstract}
+Distributed systems increasingly rely on multi-node architectures and communication-heavy workloads. The main approach for low-latency high-throughput datacenter communication is Remote Direct Memory Access (RDMA). In RDMA, memory regions used in network transfers need to be pre-registered with the Network Interface Card (NIC). However, standard allocators (malloc, free) do not support RDMA infrastructure. Current workarounds are either allocating static pools at the initialization, which is inflexible, or registering memory per-allocation, which is very slow. Another overlooked problem in distributed systems is that the node that frees the memory is often not the one that allocated it. There is not a standard mechanism for this remote-free operation. The goal of this thesis is to address these problems, by integrating Intel's Unified Memory Framework (UMF) into LOCO, an RDMA communication library.  Our allocator uses pre-registered 1 GB hugepages that can be extended on-demand, and jemalloc for fine-grained sub-allocation within those regions. Furthermore, we implemented a remote-free primitive that lets any node free another node's memory. We validate the correctness and measure throughput by comparing our results against MPI-based microbenchmarks.  
+
+\section{Introduction}
+As the problems keep getting bigger, the required compute and communication speed is also increasing. Modern datacenters use many new technologies to accelerate the process of computing and communication. Nowadays, for one compute opeation in average this... many computers are needed (maybe cite sth). With the growing size of compute nodes, the demand for fast network transfer is introduced. RDMA is the dominant technology to fasten inter-node communication. RDMA solves this problem by bypassing the CPU and the operating system of the remote-node. It achieves this by pre-registering the memory with the NIC and letting NIC handle the communication instead. By doing this, we do not wake the remote CPU up or interrupt, which results in a faster communication. Pre-registration of this memory is required in order to prevent the operating system from swapping the memory. Yet, registration is an expensive operation. 
+
+Standard heap allocation enables growing or shrinking the memory that the programmer uses at run-time. However, malloc and free operations fail in an RDMA-enabled system, because of two reasons. First, heap allocation does not have the concept of remote deallocation, pointer created by one node can only be freed from the same node. Second, systems that attempt to bridge this gap, like MPI Windows (MPI\_Win\_allocate) or pinned buffers (MPI\_Alloc\_mem) expose only static, fixed-size regions. So there is not an equivalent version of malloc that returns RDMA-registered memory of arbitrary size on-demand. 
+
+
+Existing systems 
+
+
+
+Remote allocation is covered in Cilk. 
+
+
+
+\subsection{Motivation}
+
+\subsection{Case Study: }
+
+\section{Methodology and Architecture}
+
+
+
+\section{Experimental Evaluation}
+
+\subsection{Experimental Setup}
+\subsection{Initial Results}
+
+\section{Root Cause Analysis}
+
+\section{Proposed Solutions and Current Status}
+\subsection{Implemented}
+
+\subsection{Priority: }
+
+
+\section{Conclusion and Next Steps}
+
+\end{document}
